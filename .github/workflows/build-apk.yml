@@ -34,15 +34,18 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools platforms;android-37 build-tools;37.0.0'
+          packages: 'platform-tools platforms;android-37.0'
 
-      - name: Ensure Android 37 SDK path compatibility
+      - name: Install Build Tools and ensure Android 37 SDK compatibility
         shell: bash
         run: |
-          if [ -d "$ANDROID_SDK_ROOT/platforms/android-37.0" ] && [ ! -e "$ANDROID_SDK_ROOT/platforms/android-37" ]; then
-            ln -s android-37.0 "$ANDROID_SDK_ROOT/platforms/android-37"
-          fi
+          SDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "build-tools;37.0.0" || sdkmanager "build-tools;36.0.0"
+          if [ -d "$SDK_DIR/platforms/android-37.0" ] && [ ! -e "$SDK_DIR/platforms/android-37" ]; then
+            ln -s android-37.0 "$SDK_DIR/platforms/android-37"
+          fi
+          ls -la "$SDK_DIR/platforms" "$SDK_DIR/build-tools"
 
       - name: Set up Gradle 9.6.0
         uses: gradle/actions/setup-gradle@v4
