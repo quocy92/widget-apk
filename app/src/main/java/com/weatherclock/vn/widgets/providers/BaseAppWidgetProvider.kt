@@ -3,14 +3,20 @@ package com.weatherclock.vn.widgets.providers
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
+import android.util.SizeF
 import android.widget.RemoteViews
 import com.weatherclock.vn.MainActivity
 import com.weatherclock.vn.R
 import com.weatherclock.vn.widgets.render.WidgetBitmapRenderer
 import com.weatherclock.vn.widgets.render.WidgetKind
+import kotlin.math.max
+import kotlin.math.roundToInt
 
 abstract class BaseAppWidgetProvider(
     private val kind: WidgetKind,
@@ -41,7 +47,7 @@ abstract class BaseAppWidgetProvider(
         super.onReceive(context, intent)
         if (intent.action == ACTION_REFRESH_WIDGETS || intent.action == Intent.ACTION_BATTERY_CHANGED) {
             val mgr = AppWidgetManager.getInstance(context)
-            val ids = mgr.getAppWidgetIds(android.content.ComponentName(context, this::class.java))
+            val ids = mgr.getAppWidgetIds(ComponentName(context, this::class.java))
             onUpdate(context, mgr, ids)
         }
     }
@@ -52,31 +58,29 @@ abstract class BaseAppWidgetProvider(
         appWidgetId: Int
     ) {
         val options = appWidgetManager.getAppWidgetOptions(appWidgetId)
-        val minW = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
-        val maxH = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)
-        val minH = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
+        val (dpW, dpH) = resolveExactWidgetDp(context, options)
 
-        val cellsW = if (minW > 0) ((minW + 30) / 70).coerceIn(2, 6) else WidgetBitmapRenderer.defaultCellsW(kind)
-        val effectiveH = maxOf(minH, maxH)
-        val cellsH = if (effectiveH > 0) ((effectiveH + 30) / 70).coerceIn(2, 6) else WidgetBitmapRenderer.defaultCellsH(kind)
+        val cellsW = ((dpW + 30f) / 70f).roundToInt().coerceIn(2, 6)
+        val cellsH = ((dpH + 30f) / 70f).roundToInt().coerceIn(2, 6)
 
-        val renderW = if (minW > 0) (minW * 2.4f).toInt().coerceIn(280, 960) else WidgetBitmapRenderer.defaultWidth(kind)
-        val renderH = when (kind) {
-            WidgetKind.TET_CLOCK -> when {
-                cellsHeightClamp(cellsH) <= 2 -> 250
-                cellsHeightClamp(cellsH) == 3 -> 380
-                cellsHeightClamp(cellsH) == 4 -> 580
-                cellsHeightClamp(cellsH) == 5 -> 740
-                else -> 920
-            }
-            else -> if (minH > 0) (minH * 2.4f).toInt().coerceIn(240, 1080) else WidgetBitmapRenderer.defaultHeight(kind)
+        // Render bitmap at the exact aspect ratio of the launcher slot (zero stretching!)
+        val maxRenderSide = 1040f
+        val aspect = (dpW / dpH.coerceAtLeast(1f)).coerceIn(0.4f, 4.0f)
+        val targetW: Int
+        val targetH: Int
+        if (aspect >= 1f) {
+            targetW = (dpW * 2.2f).coerceIn(480f, maxRenderSide).roundToInt()
+            targetH = (targetW / aspect).coerceAtLeast(180f).roundToInt()
+        } else {
+            targetH = (dpH * 2.2f).coerceIn(480f, maxRenderSide).roundToInt()
+            targetW = (targetH * aspect).coerceAtLeast(220f).roundToInt()
         }
 
         val bitmap = WidgetBitmapRenderer.render(
             context = context,
             kind = kind,
-            widthPx = renderW,
-            heightPx = renderH,
+            widthPx = targetW,
+            heightPx = targetH,
             cellsWidth = cellsW,
             cellsHeight = cellsH
         )
@@ -100,7 +104,38 @@ abstract class BaseAppWidgetProvider(
         appWidgetManager.updateAppWidget(appWidgetId, views)
     }
 
-    private fun cellsHeightClamp(cellsH: Int): Int = cellsH.coerceIn(2, 6)
+    private fun resolveExactWidgetDp(context: Context, options: Bundle): Pair<Float, Float> {
+        val isLandscape = context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            @Suppress("DEPRECATION")
+            val sizes: ArrayList<SizeF>? = options.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES)
+            if (!sizes.isNullOrEmpty()) {
+                val chosen = if (isLandscape) {
+                    sizes.maxByOrNull { it.width }
+                } else {
+                    sizes.maxByOrNull { it.height }
+                } ?: sizes.first()
+                if (chosen.width > 40f && chosen.height > 40f) {
+                    return chosen.width to chosen.height
+                }
+            }
+        }
+
+        val minW = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0).toFloat()
+        val maxW = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 0).toFloat()
+        val minH = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0).toFloat()
+        val maxH = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0).toFloat()
+
+        val w = if (isLandscape) max(maxW, minW) else if (minW > 0f) minW else maxW
+        val h = if (isLandscape) if (minH > 0f) minH else maxH else max(maxH, minH)
+
+        if (w > 40f && h > 40f) {
+            return w to h
+        }
+        return WidgetBitmapRenderer.defaultWidth(kind).toFloat() / 2f to
+            WidgetBitmapRenderer.defaultHeight(kind).toFloat() / 2f
+    }
 
     companion object {
         const val ACTION_REFRESH_WIDGETS = "com.weatherclock.vn.ACTION_REFRESH_WIDGETS"

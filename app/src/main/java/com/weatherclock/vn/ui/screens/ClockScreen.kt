@@ -107,6 +107,7 @@ fun ClockScreen(
             Surface(
                 modifier = Modifier
                     .size(220.dp)
+                    .aspectRatio(1f)
                     .align(Alignment.CenterHorizontally)
                     .clickable { showZoomQr = true },
                 shape = RoundedCornerShape(22.dp),
@@ -119,16 +120,17 @@ fun ClockScreen(
                     contentDescription = "Mã QR nhận tiền",
                     modifier = Modifier
                         .fillMaxSize()
+                        .aspectRatio(1f)
                         .padding(14.dp),
                     contentScale = ContentScale.Fit
                 )
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "Chạm vào mã để phóng to",
+                text = "Chạm vào mã để phóng to · Chọn ảnh QR sẽ tự quét & căn vuông",
                 modifier = Modifier.align(Alignment.CenterHorizontally),
                 color = palette.textSecondary,
-                fontSize = 13.sp
+                fontSize = 12.sp
             )
             Spacer(Modifier.height(14.dp))
             InfoRow("Ngân hàng:", qrInfo.bankName, palette)

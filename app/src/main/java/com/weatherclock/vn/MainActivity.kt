@@ -33,8 +33,10 @@ import com.weatherclock.vn.ui.screens.WidgetGalleryScreen
 import com.weatherclock.vn.ui.theme.paletteFor
 import com.weatherclock.vn.widgets.WidgetRefreshHelper
 import com.weatherclock.vn.widgets.providers.BaseAppWidgetProvider
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
@@ -103,10 +105,21 @@ private fun DongHoThoiTietRoot(initialTab: Int) {
 
     val qrImagePicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         if (uri != null) {
-            qrStore.saveCustomImage(uri)
-            WidgetRefreshHelper.refreshAll(context)
-            refreshTick++
-            Toast.makeText(context, "Đã cập nhật ảnh QR", Toast.LENGTH_SHORT).show()
+            scope.launch {
+                val result = withContext(Dispatchers.IO) { qrStore.importQrImage(uri) }
+                WidgetRefreshHelper.refreshAll(context)
+                refreshTick++
+                val msg = when {
+                    result == null -> "Không đọc được ảnh đã chọn"
+                    result.scannedSuccessfully && result.autoFilledFields.isNotEmpty() ->
+                        "Đã quét QR & tự điền: ${result.autoFilledFields.joinToString(", ")}"
+                    result.scannedSuccessfully ->
+                        "Đã quét & căn vuông mã QR"
+                    else ->
+                        "Đã căn vuông ảnh QR (chưa nhận diện được mã VietQR, bạn có thể bấm Sửa TT)"
+                }
+                Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+            }
         }
     }
 
