@@ -79,6 +79,10 @@ class AppPreferences(context: Context) {
         get() = prefs.getFloat(KEY_WIDGET_OPACITY, 0.90f)
         set(value) = prefs.edit().putFloat(KEY_WIDGET_OPACITY, value.coerceIn(0.35f, 1.0f)).apply()
 
+    var widgetHeightScale: Float
+        get() = prefs.getFloat(KEY_WIDGET_HEIGHT, 1.35f)
+        set(value) = prefs.edit().putFloat(KEY_WIDGET_HEIGHT, value.coerceIn(1.0f, 1.6f)).apply()
+
     var photoWidgetCaption: String
         get() = prefs.getString(KEY_PHOTO_CAPTION, "Gia đình mình ♥") ?: "Gia đình mình ♥"
         set(value) = prefs.edit().putString(KEY_PHOTO_CAPTION, value).apply()
@@ -104,6 +108,7 @@ class AppPreferences(context: Context) {
         private const val KEY_LAT = "latitude"
         private const val KEY_LON = "longitude"
         private const val KEY_WIDGET_OPACITY = "widget_opacity"
+        private const val KEY_WIDGET_HEIGHT = "widget_height_scale"
         private const val KEY_PHOTO_CAPTION = "photo_caption"
         private const val KEY_PHOTO_START_DATE = "photo_start_date"
         private const val KEY_PHOTO_PATH = "photo_path"

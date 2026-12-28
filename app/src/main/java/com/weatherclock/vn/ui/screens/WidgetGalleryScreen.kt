@@ -48,6 +48,7 @@ fun WidgetGalleryScreen(
     var selectedCategory by remember { mutableStateOf("Đồng Hồ") }
     var expandedKind by remember { mutableStateOf<WidgetKind?>(null) }
     var opacity by remember { mutableFloatStateOf(prefs.widgetOpacity) }
+    var heightScale by remember { mutableFloatStateOf(prefs.widgetHeightScale) }
     var photoCaption by remember { mutableStateOf(prefs.photoWidgetCaption) }
 
     val widgets = remember(selectedCategory) {
@@ -208,6 +209,22 @@ fun WidgetGalleryScreen(
                                     onSettingsChanged()
                                 },
                                 valueRange = 0.35f..1.0f
+                            )
+                            Text(
+                                "Chiều cao widget: ${(heightScale * 100).toInt()}% (chữ bị kéo cao thì giảm, widget còn lùn thì tăng)",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = palette.textPrimary
+                            )
+                            Slider(
+                                value = heightScale,
+                                onValueChange = { heightScale = it },
+                                onValueChangeFinished = {
+                                    prefs.widgetHeightScale = heightScale
+                                    WidgetRefreshHelper.refreshAll(context)
+                                    onSettingsChanged()
+                                },
+                                valueRange = 1.0f..1.6f
                             )
                             if (kind.category == "Ảnh Cá Nhân") {
                                 OutlinedTextField(

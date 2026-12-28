@@ -11,8 +11,8 @@ android {
         applicationId = "com.weatherclock.vn"
         minSdk = 26
         targetSdk = 36
-        versionCode = 231
-        versionName = "2.31"
+        versionCode = 232
+        versionName = "2.32"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

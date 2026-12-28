@@ -13,6 +13,7 @@ import android.util.SizeF
 import android.widget.RemoteViews
 import com.weatherclock.vn.MainActivity
 import com.weatherclock.vn.R
+import com.weatherclock.vn.core.AppPreferences
 import com.weatherclock.vn.widgets.render.WidgetBitmapRenderer
 import com.weatherclock.vn.widgets.render.WidgetKind
 import kotlin.math.max
@@ -58,7 +59,10 @@ abstract class BaseAppWidgetProvider(
         appWidgetId: Int
     ) {
         val options = appWidgetManager.getAppWidgetOptions(appWidgetId)
-        val (dpW, dpH) = resolveExactWidgetDp(context, options)
+        val (dpW, reportedH) = resolveExactWidgetDp(context, options)
+        // Một số launcher báo chiều cao thấp hơn ô thật, làm widget bị lùn: bù theo cài đặt
+        val isPortrait = context.resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
+        val dpH = if (isPortrait) reportedH * AppPreferences(context).widgetHeightScale else reportedH
 
         val cellsW = ((dpW + 30f) / 70f).roundToInt().coerceIn(2, 6)
         val cellsH = ((dpH + 30f) / 70f).roundToInt().coerceIn(2, 6)
