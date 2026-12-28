@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
+    <application
+        android:name=".WeatherClockApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.DongHoThoiTiet"
+        android:usesCleartextTraffic="false"
+        tools:targetApi="36">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.DongHoThoiTiet">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- System receivers for clock/date/boot updates -->
+        <receiver
+            android:name=".receivers.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 1. Đồng hồ Sơn Thủy (4x3) -->
+        <receiver
+            android:name=".widgets.providers.SonThuyWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_son_thuy">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_son_thuy_info" />
+        </receiver>
+
+        <!-- 2. Đồng hồ 3D Glass Flip (4x3) -->
+        <receiver
+            android:name=".widgets.providers.Glass3DClockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_3d_glass">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_3d_glass_info" />
+        </receiver>
+
+        <!-- 3. Đồng hồ Thời tiết (4x3) -->
+        <receiver
+            android:name=".widgets.providers.WeatherClockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_weather_clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_weather_clock_info" />
+        </receiver>
+
+        <!-- 4. Đồng hồ Future Luxury (4x3) -->
+        <receiver
+            android:name=".widgets.providers.FutureLuxuryWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_future_luxury">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_future_luxury_info" />
+        </receiver>
+
+        <!-- 5. Đồng hồ Tết 2027 (4x4, co giãn 4x2..4x6) -->
+        <receiver
+            android:name=".widgets.providers.TetClockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_tet_clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tet_clock_info" />
+        </receiver>
+
+        <!-- 6. Đồng hồ Bản Đồ VN (4x4) -->
+        <receiver
+            android:name=".widgets.providers.VietnamMapWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_vn_map">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_vn_map_info" />
+        </receiver>
+
+        <!-- 7. Đồng hồ Robot Future (4x4) -->
+        <receiver
+            android:name=".widgets.providers.RobotFutureWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_robot_future">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_robot_future_info" />
+        </receiver>
+
+        <!-- 8. Lịch Tổng Hợp (4x5) -->
+        <receiver
+            android:name=".widgets.providers.CombinedCalendarWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_combined_calendar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_combined_calendar_info" />
+        </receiver>
+
+        <!-- 9. Lịch Tháng (4x3) -->
+        <receiver
+            android:name=".widgets.providers.MonthlyCalendarWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_monthly_calendar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_monthly_calendar_info" />
+        </receiver>
+
+        <!-- 10. Lịch Tháng Gọn (3x2) -->
+        <receiver
+            android:name=".widgets.providers.CompactCalendarWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_compact_calendar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_compact_calendar_info" />
+        </receiver>
+
+        <!-- 11. Ngày Hôm Nay (2x2, co giãn tới 4x2) -->
+        <receiver
+            android:name=".widgets.providers.TodayCardWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_today_card">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today_card_info" />
+        </receiver>
+
+        <!-- 12. Pin Thiết Bị (2x2) -->
+        <receiver
+            android:name=".widgets.providers.BatteryWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_battery">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+                <action android:name="android.intent.action.BATTERY_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_battery_info" />
+        </receiver>
+
+        <!-- 13. Hệ Thống (2x2) -->
+        <receiver
+            android:name=".widgets.providers.SystemWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_system">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_system_info" />
+        </receiver>
+
+        <!-- 14. Đếm Ngược (2x2) -->
+        <receiver
+            android:name=".widgets.providers.CountdownSingleWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_countdown_single">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_countdown_single_info" />
+        </receiver>
+
+        <!-- 15. Đếm Ngược - Danh Sách (4x2) -->
+        <receiver
+            android:name=".widgets.providers.CountdownListWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_countdown_list">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_countdown_list_info" />
+        </receiver>
+
+        <!-- 16. Mã QR Nhận Tiền (4x2) -->
+        <receiver
+            android:name=".widgets.providers.QrPaymentWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_qr_payment">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_qr_payment_info" />
+        </receiver>
+
+        <!-- 17. Ảnh Cá Nhân (2x2) -->
+        <receiver
+            android:name=".widgets.providers.Photo2x2WidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_photo_2x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_photo_2x2_info" />
+        </receiver>
+
+        <!-- 18. Ảnh Cá Nhân (4x2) -->
+        <receiver
+            android:name=".widgets.providers.Photo4x2WidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_photo_4x2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_photo_4x2_info" />
+        </receiver>
+
+        <!-- 19. Ảnh Cá Nhân (4x4) -->
+        <receiver
+            android:name=".widgets.providers.Photo4x4WidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_photo_4x4">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.weatherclock.vn.ACTION_REFRESH_WIDGETS" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_photo_4x4_info" />
+        </receiver>
+
+    </application>
+
+</manifest>

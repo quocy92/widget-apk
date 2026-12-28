@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sun glow behind clock -->
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M72,34m-13,0a13,13 0 1,1 26,0a13,13 0 1,1 -26,0" />
+    <!-- Clock outer rim -->
+    <path
+        android:fillColor="#E3F2FD"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:pathData="M54,56m-24,0a24,24 0 1,1 48,0a24,24 0 1,1 -48,0" />
+    <!-- Clock ticks -->
+    <path
+        android:strokeColor="#1565C0"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,37 L54,41 M54,71 L54,75 M35,56 L39,56 M69,56 L73,56" />
+    <!-- Clock hands -->
+    <path
+        android:strokeColor="#1A237E"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M54,56 L54,43 M54,56 L64,61" />
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M54,56m-3,0a3,3 0 1,1 6,0a3,3 0 1,1 -6,0" />
+    <!-- Foreground cloud -->
+    <path
+        android:fillColor="#F5FAFF"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:pathData="M28,78 a8,8 0 0,1 6,-13 a11,11 0 0,1 20,-1 a7,7 0 0,1 4,14 z" />
+</vector>

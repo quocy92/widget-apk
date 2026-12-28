@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Đồng hồ Thời tiết</string>
+    <string name="widget_son_thuy">Đồng hồ Sơn Thủy</string>
+    <string name="widget_3d_glass">Đồng hồ 3D Glass</string>
+    <string name="widget_weather_clock">Đồng hồ Thời tiết</string>
+    <string name="widget_future_luxury">Đồng hồ Future Luxury</string>
+    <string name="widget_tet_clock">Đồng hồ Tết 2027</string>
+    <string name="widget_vn_map">Đồng hồ Bản Đồ VN</string>
+    <string name="widget_robot_future">Đồng hồ Robot Future</string>
+    <string name="widget_combined_calendar">Đồng hồ Lịch Tổng Hợp</string>
+    <string name="widget_monthly_calendar">Lịch Tháng</string>
+    <string name="widget_compact_calendar">Lịch Tháng gọn</string>
+    <string name="widget_today_card">Ngày Hôm Nay</string>
+    <string name="widget_battery">Pin thiết bị</string>
+    <string name="widget_system">Hệ thống</string>
+    <string name="widget_countdown_single">Đếm ngược</string>
+    <string name="widget_countdown_list">Đếm ngược - danh sách</string>
+    <string name="widget_qr_payment">Mã QR nhận tiền</string>
+    <string name="widget_photo_2x2">Ảnh Cá Nhân (2x2)</string>
+    <string name="widget_photo_4x2">Ảnh Cá Nhân (4x2)</string>
+    <string name="widget_photo_4x4">Ảnh Cá Nhân (4x4)</string>
+
+    <string name="desc_son_thuy">Đồng hồ kim phong cảnh sơn thủy, âm lịch và thời tiết</string>
+    <string name="desc_3d_glass">Đồng hồ lật 3D kính mờ kèm âm lịch và nhiệt độ</string>
+    <string name="desc_weather_clock">Đồng hồ thời tiết lớn kèm dự báo 7 ngày</string>
+    <string name="desc_future_luxury">Đồng hồ kim sang trọng xanh vàng kèm thời tiết</string>
+    <string name="desc_tet_clock">Đồng hồ Tết co giãn 4x2 tới 4x6, tự thêm nội dung theo cỡ</string>
+    <string name="desc_vn_map">Đồng hồ kèm bản đồ Việt Nam, Hoàng Sa, Trường Sa và thời tiết</string>
+    <string name="desc_robot_future">Đồng hồ phong cách Robot tương lai neon</string>
+    <string name="desc_combined_calendar">Lịch tháng tổng hợp kèm giờ và thời tiết</string>
+    <string name="desc_monthly_calendar">Lịch tháng dương/âm lịch có đánh dấu sự kiện</string>
+    <string name="desc_compact_calendar">Lịch tháng gọn nhẹ kèm ngày âm</string>
+    <string name="desc_today_card">Thẻ ngày hôm nay dương/âm lịch, có thể kéo ngang</string>
+    <string name="desc_battery">Vòng tròn phần trăm pin thiết bị</string>
+    <string name="desc_system">Theo dõi RAM, bộ nhớ, CPU và pin</string>
+    <string name="desc_countdown_single">Đếm ngược tới sự kiện hoặc Tết sắp tới</string>
+    <string name="desc_countdown_list">Danh sách nhiều sự kiện đếm ngược</string>
+    <string name="desc_qr_payment">Hiển thị mã QR ngân hàng nhận tiền nhanh</string>
+    <string name="desc_photo">Khung ảnh cá nhân kèm đồng hồ và lời nhắn</string>
+</resources>
