@@ -166,7 +166,7 @@ object WidgetBitmapRenderer {
         val crane = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
             strokeWidth = 4f
-            style = Paint.Style.FILL_AND_STROKE
+            this.style = Paint.Style.FILL_AND_STROKE
             strokeCap = Paint.Cap.ROUND
         }
         val cp = Path().apply {
