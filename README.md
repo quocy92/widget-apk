@@ -82,7 +82,16 @@ dong-ho-thoi-tiet-android/
 └── README.md
 ```
 
-## Yêu cầu & Cách chạy
+## Build APK tự động bằng GitHub Actions (không cần cài Android Studio)
+
+Dự án đã kèm sẵn workflow [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml) tự cài JDK 21, Android SDK 37 và Gradle 9.6.0 trên server GitHub (không cần có sẵn `gradlew`):
+
+1. Tạo repository mới trên GitHub và upload toàn bộ mã nguồn (kể cả thư mục ẩn `.github/workflows/build-apk.yml`) lên nhánh `main`.
+2. Vào tab **Actions** → chọn workflow **Build Android APK** (nó sẽ tự chạy khi push, hoặc bấm **Run workflow** để chạy thủ công và chọn `debug` hoặc `release-unsigned`).
+3. Chờ build hoàn tất (dấu tick xanh), mở lần chạy đó → mục **Artifacts** → tải **`dong-ho-thoi-tiet-debug-apk.zip`**.
+4. Giải nén lấy file `app-debug.apk` và cài trực tiếp lên điện thoại Android.
+
+## Yêu cầu & Cách chạy cục bộ
 
 - **Android Studio**: Phiên bản hỗ trợ AGP 9.x / Kotlin 2.2+ / `compileSdk = 37` (đề xuất Android Studio 2026 trở lên).
 - **JDK**: JDK 17+ (hoặc JBR đi kèm Android Studio).
